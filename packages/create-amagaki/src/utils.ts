@@ -3,8 +3,6 @@
 import * as fs from 'fs';
 
 import {builtinModules} from 'module';
-import {Readable} from 'stream';
-import {pipeline} from 'stream/promises';
 import {execSync} from 'child_process';
 import path from 'path';
 import * as tar from 'tar';
@@ -67,23 +65,21 @@ export async function downloadAndExtractRepo(
     ? repo.subdir.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean)
     : [];
   const subdirPrefix = subdirParts.length ? `${subdirParts.join('/')}/` : '';
-  await pipeline(
-    Readable.fromWeb(res.body as any),
-    tar.extract({
-      cwd: root,
-      strip: 1 + subdirParts.length,
-      filter: subdirPrefix
-        ? entryPath => {
-            const firstSlash = entryPath.indexOf('/');
-            if (firstSlash === -1) {
-              return false;
-            }
-            const rel = entryPath.slice(firstSlash + 1);
-            return rel.startsWith(subdirPrefix) && rel.length > subdirPrefix.length;
+  await tar.extract({
+    input: res.body as ReadableStream<Uint8Array>,
+    cwd: root,
+    strip: 1 + subdirParts.length,
+    filter: subdirPrefix
+      ? entryPath => {
+          const firstSlash = entryPath.indexOf('/');
+          if (firstSlash === -1) {
+            return false;
           }
-        : undefined,
-    })
-  );
+          const rel = entryPath.slice(firstSlash + 1);
+          return rel.startsWith(subdirPrefix) && rel.length > subdirPrefix.length;
+        }
+      : undefined,
+  });
 }
 
 export function validateName(name: string): {

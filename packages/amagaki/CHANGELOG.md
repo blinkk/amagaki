@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.1.1](https://github.com/blinkk/amagaki/compare/amagaki-v4.1.0...amagaki-v4.1.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** upgrade tar to 8.0.5 (v8 Web Streams API) and isomorphic-git to 1.44.22 ([#286](https://github.com/blinkk/amagaki/issues/286)) ([501ff9b](https://github.com/blinkk/amagaki/commit/501ff9b5619e3b1ad8583ec9baa71a11b739be52))
+
 ## [4.1.0](https://github.com/blinkk/amagaki/compare/amagaki-v4.0.0...amagaki-v4.1.0) (2026-11-22)
 
 
